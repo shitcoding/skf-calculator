@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Моя СКФ · Калькулятор для женщин</title>
+<meta name="theme-color" content="#005baa">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{background:#f2f3f6;color:#181a21;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}
+main{width:min(100%,606px);margin:20px auto;background:white;border:1px solid #e3e7ed;border-radius:26px;padding:30px 42px;box-shadow:0 2px 6px #24364e05}
+header,.field{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:32px;line-height:1.15;letter-spacing:-1px;margin:0}
+button,select,input{font:inherit;color:inherit;background:none;border:0}
+button,select,summary{cursor:pointer}
+button{color:#005dbe;font-weight:600;padding:8px 0}
+fieldset{border:0;padding:0;min-width:0;margin:21px 0 0}
+legend,label{display:block;font-weight:650;font-size:17px;padding:0;margin-bottom:8px}
+.modes{display:grid;grid-template-columns:1fr 1.36fr 1fr;padding:4px;background:#edf0f5;border-radius:14px}
+.modes label{margin:0;position:relative;font-size:15px;line-height:1.15;font-weight:500;color:#404959;cursor:pointer}
+.modes input{position:absolute;opacity:0}
+.modes span{display:grid;place-items:center;text-align:center;padding:6px;height:100%;min-height:50px;border-radius:11px}
+input:checked+span{background:white;box-shadow:0 2px 6px #26314521;color:#172131;font-weight:650}
+input:focus-visible+span,.field:focus-within,button:focus-visible,summary:focus-visible{outline:2px solid #0065c8;outline-offset:2px}
+section{margin-top:19px}
+.field{background:#fafbfd;border:1px solid #cdd5e1;border-radius:12px;overflow:hidden}
+.field input{width:100%;min-width:0;padding:12px 14px;font-size:18px;outline:none}
+input::placeholder{color:#616c7d}
+.field span,select{flex:none;padding:12px 13px;border-left:1px solid #e4e9ef;min-width:117px;text-align:center;font-size:15px}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%23181a21' fill='none' stroke-width='2'/%3E%3C/svg%3E") right 13px center no-repeat;padding-right:32px;outline:none}
+output{display:block;border-radius:14px;margin-top:22px;background:#0066c6;color:white;font-size:18px;text-align:center;padding:15px 8px;font-weight:600}
+output strong{font-size:28px;display:block}
+small,p{color:#545e6d;display:block;font-size:15px;margin:14px 0}
+#demo{color:#85500a;background:#fff3d4;padding:8px 12px;border-radius:8px}
+details{border-top:1px solid #e3e7ed}
+details:last-child{border-bottom:1px solid #e3e7ed}
+summary{font-weight:600;padding:13px 0;list-style:none}
+summary::after{content:'';float:right;width:9px;height:9px;border:solid #667080;border-width:0 2px 2px 0;transform:rotate(45deg);margin:4px}
+details[open] summary::after{transform:rotate(225deg);margin-top:8px}
+details p{margin-top:0}
+[hidden]{display:none}
+@media(max-width:540px){
+main{margin:0;padding:22px 14px;border:0;border-radius:0}
+h1{font-size:22px}button{font-size:14px}header{flex-wrap:wrap;column-gap:12px}
+.modes label{font-size:14px}.modes span{padding:5px 2px}
+.field input{font-size:16px;padding:13px 9px}.field span,select{min-width:104px;padding-left:6px}
+}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid #dfe5ed;margin-bottom:12px}
+.brand img{border-radius:13px}
+.brand b{display:block;font-size:21px}
+.brand div{color:#16446f;font-size:15px}
+.brand a{margin-left:auto;text-align:right;font-size:15px;max-width:112px}
+a{color:#005dbe;font-weight:600;text-underline-offset:3px}
+.field{background:#f4f8ff;border-color:#94acc6}
+select{font-size:16px;color:#0058a9;font-weight:600}
+#setup{scroll-margin:12px}
+#setup summary{color:#005dbe}
+#setup p,li{font-size:17px;color:#283848}
+ol{padding-left:24px}
+li{margin:10px 0}
+li::marker{font-weight:bold;color:#005dbe}
+h2{font-size:19px}
+#offline{padding:10px 12px;border-radius:10px;background:#edf2f7;font-size:15px}
+#offline.ready{background:#e5f6ef;color:#135b46}
+@media(max-width:380px){
+.modes{grid-template-columns:1fr}
+.modes span{min-height:44px}
+.brand{gap:7px}.brand img{width:38px;height:38px}
+.brand a{max-width:88px}
+output strong{font-size:23px}
+}
+</style>
+<main>
+<div class="brand"><img src="./icon-192.png" width="48" height="48" alt=""><div><b>Моя СКФ</b>Для взрослых женщин</div><a href="#setup">Как установить на телефон</a></div>
+<noscript>Для расчёта включите JavaScript в браузере.</noscript>
+<header><h1>Данные из бланка</h1><button type="button">Заполнить пример</button></header>
+<p id="demo" hidden>Это пример. Чтобы ввести свои данные, нажмите «Очистить поля».</p>
+<fieldset>
+<legend>Какие анализы есть?</legend>
+<div class="modes">
+<label><input type="radio" name="mode" value="cr" checked><span>Только креатинин</span></label>
+<label><input type="radio" name="mode" value="both"><span>Креатинин + цистатин С</span></label>
+<label><input type="radio" name="mode" value="cys"><span>Только цистатин С</span></label>
+</div>
+</fieldset>
+<section>
+<label for="age">Возраст на дату анализа</label>
+<div class="field"><input id="age" inputmode="numeric" placeholder="Полных лет" autocomplete="off"><span>лет</span></div>
+</section>
+<section id="blood">
+<label for="cr">Креатинин крови</label>
+<div class="field"><input id="cr" inputmode="decimal" placeholder="Число из бланка" autocomplete="off"><select id="units" aria-label="Единицы креатинина"><option>мкмоль/л</option><option>мг/дл</option></select></div>
+</section>
+<section id="cystatin" hidden>
+<label for="cys">Цистатин С</label>
+<div class="field"><input id="cys" inputmode="decimal" placeholder="Число из бланка" autocomplete="off"><span>мг/л</span></div>
+</section>
+<output for="age cr units cys" aria-live="polite"></output>
+<small id="method"></small>
+<p id="help"></p>
+<details><summary>Что такое рСКФ?</summary><p>Расчётная скорость клубочковой фильтрации показывает, насколько хорошо почки фильтруют кровь. Единица измерения — мл/мин/1,73 м².</p></details>
+<details><summary>О формулах и ограничениях</summary><p>Расчёт для женщин от 18 до 120 лет. Для креатинина и для двух показателей вместе используется CKD-EPI 2021, для одного цистатина С — CKD-EPI 2012. По одному результату диагноз не ставят. Обсудите результат с врачом.</p></details>
+<details><summary>Где хранятся мои данные?</summary><p>Расчёт выполняется на вашем устройстве. Калькулятор не отправляет введённые числа на сервер и не ведёт историю анализов. На общем устройстве после расчёта нажмите «Очистить поля».</p></details>
+<p id="offline" role="status">Подготовка к работе без интернета…</p>
+<details id="setup"><summary>Как установить на телефон</summary>
+<p>Сделайте это один раз, пока есть интернет. Потом открывайте калькулятор с помощью синего значка «Моя СКФ».</p>
+<p>Если ссылка открылась в сообщении, нажмите на меню <b>⋮</b> или <b>…</b> и выберите «Открыть в браузере».</p>
+<h2>Если у вас Android</h2>
+<ol>
+<li>Откройте эту страницу в <b>Chrome</b>.</li>
+<li>Нажмите <b>⋮</b> в правом верхнем углу.</li>
+<li>Выберите <b>«Установить и создать ярлык»</b> или <b>«Добавить на главный экран»</b>.</li>
+<li>Нажмите <b>«Установить»</b> или <b>«Добавить»</b>. Если телефон спросит ещё раз, подтвердите.</li>
+</ol>
+<h2>Если у вас iPhone</h2>
+<ol>
+<li>Откройте эту страницу в <b>Safari</b>.</li>
+<li>Нажмите <b>«Поделиться»</b> (квадрат со стрелкой вверх). Если кнопки нет, сначала нажмите <b>…</b>.</li>
+<li>Прокрутите список вниз. Нажмите <b>«На экран Домой»</b>.</li>
+<li>Если есть переключатель <b>«Открывать как веб-приложение»</b>, включите его. Нажмите <b>«Добавить»</b>.</li>
+</ol>
+<h2>Как проверить</h2>
+<ol>
+<li>Вернитесь на главный экран телефона. Нажмите новый синий значок <b>«Моя СКФ»</b>. Пока не отключайте интернет.</li>
+<li>Подождите, пока под калькулятором появится зелёная надпись <b>«Готово к работе без интернета»</b>.</li>
+<li>В следующий раз без интернета откройте значок. Выберите <b>«Только креатинин»</b> и нажмите <b>«Заполнить пример»</b>. Появится <b>53,92</b>. Нажмите «Очистить поля».</li>
+</ol>
+<p>Если страница перестала открываться, подключитесь к интернету и снова откройте значок. Телефон иногда удаляет сохранённые страницы.</p>
+<a href="#age">Вернуться к расчёту ↑</a>
+</details>
+<p><a href="https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults">Источник формул · NIDDK</a></p>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const age=byId('age'), cr=byId('cr'), cys=byId('cys'), units=byId('units');
+const result=document.querySelector('output'), button=document.querySelector('button');
+const modes={
+  cr:['2021 по креатинину','Введите креатинин крови. Выберите единицы из бланка справа от числа.'],
+  both:['2021 по двум показателям','Введите оба показателя за одну дату. Проверьте единицы креатинина. Цистатин С укажите в мг/л.'],
+  cys:['2012 по цистатину С','Введите цистатин С в мг/л. Дробную часть можно отделить запятой или точкой.']
+};
+function number(input){
+  const s=input.value.trim().replace(',','.');
+  return /^\d*\.?\d+$/.test(s) && Number.isFinite(+s) ? +s : NaN;
+}
+function update(){
+  const mode=document.querySelector(':checked[name=mode]').value;
+  const hasCr=mode!=='cys', hasCys=mode!=='cr';
+  byId('blood').hidden=!hasCr;
+  byId('cystatin').hidden=!hasCys;
+  byId('method').textContent='CKD-EPI '+modes[mode][0]+' · для взрослых женщин';
+  byId('help').textContent=modes[mode][1]+' Результат обновится автоматически.';
+  button.textContent=age.value || cr.value || cys.value ? 'Очистить поля' : 'Заполнить пример';
+  const a=age.value.trim();
+  result.textContent='Здесь появится расчётная СКФ';
+  if(a && (!/^\d+$/.test(a) || +a<18 || +a>120)) return result.textContent='Укажите возраст от 18 до 120 полных лет';
+  if(hasCr && cr.value && !(number(cr)>0)) return result.textContent='Проверьте значение креатинина';
+  if(hasCys && cys.value && !(number(cys)>0)) return result.textContent='Проверьте значение цистатина С';
+  if(!a || (hasCr && !cr.value) || (hasCys && !cys.value)) return;
+  const x=number(cr)/(units.selectedIndex===0 ? 88.4 : 1)/0.7;
+  const y=number(cys)/0.8;
+  let g;
+  if(mode==='cr') g=142*x**(x<=1 ? -0.241 : -1.2)*0.9938**a*1.012;
+  if(mode==='cys') g=133*y**(y<=1 ? -0.499 : -1.328)*0.996**a*0.932;
+  if(mode==='both') g=135*x**(x<=1 ? -0.219 : -0.544)*y**(y<=1 ? -0.323 : -0.778)*0.9961**a*0.963;
+  if(!Number.isFinite(g) || g<=0) return result.textContent='Проверьте данные из бланка';
+  const boundary=[15,30,45,60,90].find(b=>g<b && Number(g.toFixed(2))===b);
+  const value=boundary ? '< '+boundary : g.toLocaleString('ru-RU',{maximumFractionDigits:2});
+  result.textContent=byId('demo').hidden?'Расчётная СКФ':'Учебный пример';
+  const reading=document.createElement('strong');
+  reading.textContent=value+' мл/мин/1,73 м²';
+  result.append(reading);
+}
+button.onclick=()=>{
+  const example=!(age.value || cr.value || cys.value);
+  byId('demo').hidden=!example;
+  for(const field of [age,cr,cys]) field.readOnly=example;
+  units.disabled=example;
+  age.value=example?'65':'';
+  cr.value=example?'100':'';
+  cys.value=example?'1,5':'';
+  units.selectedIndex=0;
+  update();
+};
+document.addEventListener('input',update);
+document.querySelectorAll('.field input').forEach(field=>field.onfocus=()=>field.select());
+update();
+function showGuide(){
+  if(location.hash!=='#setup') return;
+  byId('setup').open=true;
+  byId('setup').scrollIntoView();
+}
+window.addEventListener('hashchange',showGuide);
+document.querySelector('.brand a').onclick=()=>byId('setup').open=true;
+showGuide();
+const offline=byId('offline');
+async function prepare(){
+  try{
+    await navigator.serviceWorker.register('./sw.js');
+    await navigator.serviceWorker.ready;
+    if(!await caches.match(new URL('./',location.href))) throw Error();
+    offline.textContent='✓ Готово к работе без интернета';
+    offline.className='ready';
+  }catch{
+    offline.textContent='Для работы без интернета откройте страницу в Chrome или Safari при подключении к сети.';
+  }
+}
+setTimeout(()=>{if(!offline.className) offline.textContent='Пока нужна сеть. Проверьте подключение и обновите страницу.'},15000);
+prepare();
+</script>
+</html>
+</html>
